@@ -26,6 +26,9 @@ module.exports = function (environment) {
     // ENV.APP.LOG_TRANSITIONS = true;
     // ENV.APP.LOG_TRANSITIONS_INTERNAL = true;
     // ENV.APP.LOG_VIEW_LOOKUPS = true;
+    ENV['ember-showdown-shiki'] = {
+      showDiffMarkers: true,
+    };
   }
 
   if (environment === 'test') {
@@ -38,6 +41,12 @@ module.exports = function (environment) {
 
     ENV.APP.rootElement = '#ember-testing';
     ENV.APP.autoboot = false;
+
+    // Default off so rendering tests match the public default.
+    // Marker HTML is covered by unit tests against the HAST transformer.
+    ENV['ember-showdown-shiki'] = {
+      showDiffMarkers: false,
+    };
   }
 
   if (environment === 'production') {

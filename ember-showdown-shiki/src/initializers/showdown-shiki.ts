@@ -9,6 +9,7 @@ import {
 } from 'shiki';
 import { transformerNotationDiff } from '@shikijs/transformers';
 
+import { transformerDiffMarkers } from '../diff-markers.ts';
 import '../styles/shiki.css';
 import GlimmerHandlebarsGrammar from '../glimmer-handlebars-grammar.ts';
 
@@ -116,6 +117,7 @@ function transformCodeBlock(
   options: showdown.ShowdownOptions,
   globals: { ghCodeBlocks: unknown[] },
   colorReplacements: Record<string, string>,
+  showDiffMarkers: boolean,
 ) {
   const end = options.omitExtraWLInCodeBlocks ? '' : '\n';
   let codeblock = showdown.subParser('detab')(inputCodeblock, options, globals);
@@ -139,13 +141,16 @@ function transformCodeBlock(
     codeblock = addDiffInfo(codeblock, diffInfoArgs);
   }
 
+  const transformers: ShikiTransformer[] = [
+    transformerNotationDiff(),
+    ...(showDiffMarkers ? [transformerDiffMarkers()] : []),
+    colorReplacementOnStyle(colorReplacements),
+  ];
+
   codeblock = highlighter.codeToHtml(codeblock, {
     lang: shikiLanguage,
     theme: highlighter.getLoadedThemes()[0]!,
-    transformers: [
-      transformerNotationDiff(),
-      colorReplacementOnStyle(colorReplacements),
-    ],
+    transformers,
     colorReplacements,
   });
   codeblock = codeblock.replace(
@@ -187,6 +192,7 @@ export async function initialize(application: Application) {
       theme?: string;
       languages?: string[];
       colorReplacements?: Record<string, string>;
+      showDiffMarkers?: boolean;
     };
   };
 
@@ -199,6 +205,7 @@ export async function initialize(application: Application) {
     theme = 'github-dark',
     languages = Object.keys(bundledLanguages),
     colorReplacements = defaultColorReplacements,
+    showDiffMarkers = false,
   } = config['ember-showdown-shiki'] ?? {};
   const highlighter = await initializeShiki(theme, languages);
 
@@ -233,6 +240,7 @@ export async function initialize(application: Application) {
           options,
           globals,
           colorReplacements,
+          showDiffMarkers,
         ),
     );
 

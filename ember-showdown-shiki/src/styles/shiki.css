@@ -135,3 +135,38 @@ code.line-numbers .line::before {
   display: inline-block;
   min-width: 100%;
 }
+
+/*
+  Optional +/- markers for diff lines (enable via showDiffMarkers config).
+  Markers are real DOM nodes (not CSS content) so screen readers can announce them.
+  Scoped to pre.has-diff — .diff-marker nodes are only emitted when the option is on.
+*/
+.shiki-diff-marker__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+pre.has-diff .diff-marker {
+  display: inline-block;
+  width: 1.25em;
+  margin-right: 0.25rem;
+  text-align: center;
+  font-weight: 600;
+  user-select: none;
+}
+
+pre.has-diff .diff-marker--add {
+  color: rgb(16 185 129);
+}
+
+pre.has-diff .diff-marker--remove {
+  /* Brighter than the default remove-line tint for improved contrast */
+  color: rgb(251 113 133);
+}

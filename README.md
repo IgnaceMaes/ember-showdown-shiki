@@ -72,13 +72,14 @@ module.exports = function (environment) {
       colorReplacements: {
         '#24292e': '#1c1e24',
       }, // A map of colors to replace in the theme (see https://shiki.style/guide/theme-colors#color-replacements)
+      showDiffMarkers: false, // Show +/- markers alongside diff lines in data-diff code blocks
     },
   };
   return ENV;
 };
 ```
 
-By default the theme used is `github-dark` and all languages are loaded.
+By default the theme used is `github-dark` and all languages are loaded. Diff blocks (`data-diff`) are highlighted with red/green backgrounds by default; set `showDiffMarkers: true` if you also want `+` / `-` markers alongside diff lines (opt-in so existing consumers keep the current look). When enabled, markers are real DOM nodes with screen-reader text (`added` / `removed`), not CSS `content`, so they stay accessible.
 
 ## Contributing
 
